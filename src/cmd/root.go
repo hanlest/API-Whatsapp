@@ -313,6 +313,9 @@ func initEnvConfig() {
 	if envMiniCloudBase := viper.GetString("minicloud_base_url"); envMiniCloudBase != "" {
 		config.MiniCloudBaseURL = envMiniCloudBase
 	}
+	if viper.IsSet("minicloud_api_key") {
+		config.MiniCloudAPIKey = strings.TrimSpace(viper.GetString("minicloud_api_key"))
+	}
 	if envMiniCloudBucket := viper.GetString("minicloud_default_bucket"); envMiniCloudBucket != "" {
 		config.MiniCloudDefaultBucket = envMiniCloudBucket
 	}
@@ -545,6 +548,12 @@ func initFlags() {
 		"minicloud-base-url", "",
 		config.MiniCloudBaseURL,
 		`MiniCloud API base URL (no trailing path) --minicloud-base-url <url> | example: --minicloud-base-url=http://localhost:8082`,
+	)
+	rootCmd.PersistentFlags().StringVarP(
+		&config.MiniCloudAPIKey,
+		"minicloud-api-key", "",
+		config.MiniCloudAPIKey,
+		`API-MiniCloud X-Api-Key (service role for storage; admin for bucket provisioning) --minicloud-api-key <key>`,
 	)
 	rootCmd.PersistentFlags().StringVarP(
 		&config.MiniCloudDefaultBucket,

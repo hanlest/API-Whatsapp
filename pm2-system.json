@@ -1,4 +1,20 @@
 {
   "logo-image-url": "logo.png",
-  "description": "API de comunicación via WhatsApp."
+  "description": "API de comunicación via WhatsApp.",
+  "environments": {
+    "production": {
+      "name": "Local",
+      "processes": {
+        "API-whatsapp": {
+          "displayName": "GoWA (REST, UI y MCP)",
+          "port": 9000,
+          "routes": [
+            { "name": "Admin", "url": "http://127.0.0.1:9000" },
+            { "name": "Swagger", "url": "http://127.0.0.1:9000/docs/" },
+            { "name": "MCP", "url": "http://127.0.0.1:9000/mcp" }
+          ]
+        }
+      }
+    }
+  }
 }

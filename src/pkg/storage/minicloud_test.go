@@ -34,6 +34,7 @@ func TestMiniCloudPutGet(t *testing.T) {
 	defer srv.Close()
 
 	config.MiniCloudBaseURL = srv.URL
+	config.MiniCloudAPIKey = "test-key"
 	config.MediaStorageDriver = "minicloud"
 	config.MiniCloudDefaultBucket = bucket
 
@@ -52,5 +53,32 @@ func TestMiniCloudPutGet(t *testing.T) {
 	}
 	if string(data) != "hello" {
 		t.Fatalf("got %q", data)
+	}
+}
+
+func TestMiniCloudSendsAPIKeyHeader(t *testing.T) {
+	const wantKey = "mc_service_key"
+	var gotKey string
+
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		gotKey = r.Header.Get(miniCloudAPIKeyHeader)
+		if r.Method == http.MethodPost && strings.Contains(r.URL.Path, "/upload/") {
+			w.Header().Set("Content-Type", "application/json")
+			_ = json.NewEncoder(w).Encode(map[string]string{"name": "obj"})
+			return
+		}
+		w.WriteHeader(http.StatusNotFound)
+	}))
+	defer srv.Close()
+
+	config.MiniCloudBaseURL = srv.URL
+	config.MiniCloudAPIKey = wantKey
+
+	b := newMiniCloudBackend()
+	if _, err := b.Put(t.Context(), "dev", "b", "k", []byte("x"), "text/plain"); err != nil {
+		t.Fatal(err)
+	}
+	if gotKey != wantKey {
+		t.Fatalf("header %q = %q, want %q", miniCloudAPIKeyHeader, gotKey, wantKey)
 	}
 }

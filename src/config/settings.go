@@ -84,6 +84,7 @@ var (
 	// Media object storage (local disk or MiniCloud GCS-compatible API).
 	MediaStorageDriver     = "local" // local | minicloud
 	MiniCloudBaseURL       = ""
+	MiniCloudAPIKey        = "" // X-Api-Key for API-MiniCloud storage/admin routes
 	MiniCloudDefaultBucket = ""
 	MiniCloudAutoCreateBucket = true
 	// Optional override for all devices; when empty, storage id = sanitized device slot name.

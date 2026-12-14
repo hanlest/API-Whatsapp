@@ -54,6 +54,9 @@ func ResolveForDevice(deviceID string) (*ResolvedTarget, error) {
 	}
 	useMiniCloud := driver == "minicloud" && enabled && strings.TrimSpace(config.MiniCloudBaseURL) != ""
 	if useMiniCloud {
+		if err := miniCloudAPIKeyRequired(); err != nil {
+			return nil, err
+		}
 		if bucket == "" {
 			return nil, fmt.Errorf("minicloud bucket is not configured for device %s", deviceID)
 		}

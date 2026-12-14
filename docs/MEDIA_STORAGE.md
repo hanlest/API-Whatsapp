@@ -8,6 +8,7 @@ GoWA can store downloaded WhatsApp media on local disk (`statics/media`) or in [
 |----------|-------------|
 | `MEDIA_STORAGE_DRIVER` | `local` (default) or `minicloud` |
 | `MINICLOUD_BASE_URL` | MiniCloud root URL, e.g. `http://localhost:8082` |
+| `MINICLOUD_API_KEY` | `X-Api-Key` sent on every storage/admin request (required when driver is `minicloud`) |
 | `MINICLOUD_DEFAULT_BUCKET` | Bucket when a device has no per-device bucket |
 | `MINICLOUD_AUTO_CREATE_BUCKET` | When true, first upload registers the bucket and binds a primary storage named after the device |
 | `MINICLOUD_DEFAULT_STORAGE_ID` | Optional: same storage id for every device; when empty, uses the device slot name (e.g. `Estar-Siempre`) |

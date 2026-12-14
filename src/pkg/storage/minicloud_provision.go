@@ -81,6 +81,7 @@ func (m *miniCloudBackend) listBucketPrimaryStorageIDs(ctx context.Context, buck
 	if err != nil {
 		return nil, err
 	}
+	applyMiniCloudAuth(req)
 	resp, err := m.client.Do(req)
 	if err != nil {
 		return nil, err
@@ -169,6 +170,7 @@ func (m *miniCloudBackend) templateLocalStorageConfig(ctx context.Context) (root
 	if err != nil {
 		return "", "", err
 	}
+	applyMiniCloudAuth(req)
 	resp, err := m.client.Do(req)
 	if err != nil {
 		return "", "", err
@@ -226,6 +228,7 @@ func (m *miniCloudBackend) adminJSON(ctx context.Context, method, path string, b
 		return err
 	}
 	req.Header.Set("Content-Type", "application/json")
+	applyMiniCloudAuth(req)
 	resp, err := m.client.Do(req)
 	if err != nil {
 		return err
@@ -253,6 +256,7 @@ func (m *miniCloudBackend) putOnce(ctx context.Context, bucket, objectKey string
 	}
 	req.Header.Set("Content-Type", ct)
 	req.ContentLength = int64(len(body))
+	applyMiniCloudAuth(req)
 	resp, err := m.client.Do(req)
 	if err != nil {
 		return "", err

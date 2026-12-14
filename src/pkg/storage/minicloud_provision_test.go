@@ -53,6 +53,7 @@ func TestPutAutoCreatesBucketWithDeviceStorageID(t *testing.T) {
 	defer srv.Close()
 
 	config.MiniCloudBaseURL = srv.URL
+	config.MiniCloudAPIKey = "test-key"
 	config.MiniCloudAutoCreateBucket = true
 	config.MiniCloudDefaultStorageID = ""
 

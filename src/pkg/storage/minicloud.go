@@ -73,6 +73,7 @@ func (m *miniCloudBackend) OpenReader(ctx context.Context, ref *Ref) (io.ReadClo
 	if err != nil {
 		return nil, "", err
 	}
+	applyMiniCloudAuth(req)
 	resp, err := m.client.Do(req)
 	if err != nil {
 		return nil, "", err

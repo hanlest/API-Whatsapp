@@ -36,6 +36,9 @@ func ValidateDeviceMediaStorageRequest(ctx context.Context, req *DeviceMediaStor
 		if strings.TrimSpace(config.MiniCloudBaseURL) == "" {
 			return pkgError.ValidationError("MINICLOUD_BASE_URL must be set when media storage driver is minicloud")
 		}
+		if strings.TrimSpace(config.MiniCloudAPIKey) == "" {
+			return pkgError.ValidationError("MINICLOUD_API_KEY must be set when media storage driver is minicloud")
+		}
 	}
 	return nil
 }
